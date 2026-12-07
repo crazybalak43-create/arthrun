@@ -1,0 +1,8 @@
+include LICENSE README.md THIRD_PARTY.md constraints-litellm.txt dependency-inventory.json
+recursive-include docs *.md *.json *.txt
+recursive-include tools *.py
+recursive-include tests *.py
+recursive-include .github *.yml
+include .gitattributes
+recursive-include research *
+global-exclude *.pyc *.pyo

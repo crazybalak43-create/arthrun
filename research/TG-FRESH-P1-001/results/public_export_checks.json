@@ -1,0 +1,8 @@
+{
+  "files_scanned": 29,
+  "findings": [],
+  "provider_usage_and_request_response_content_unchanged": true,
+  "redacted_response_count": 26,
+  "additional_paid_calls": 0,
+  "caveat": "Heuristic scan plus schema/manual review; not a universal guarantee."
+}

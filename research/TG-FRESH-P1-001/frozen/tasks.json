@@ -1,0 +1,431 @@
+[
+  {
+    "id": "fresh-1",
+    "kind": "availability",
+    "initial_observations": [
+      {
+        "product_id": "P0",
+        "revision": 1,
+        "variants": [
+          {
+            "id": "P0-red-S",
+            "color": "red",
+            "size": "S",
+            "price_cents": 1100,
+            "available": true
+          },
+          {
+            "id": "P0-red-M",
+            "color": "red",
+            "size": "M",
+            "price_cents": 1300,
+            "available": true
+          },
+          {
+            "id": "P0-blue-S",
+            "color": "blue",
+            "size": "S",
+            "price_cents": 900,
+            "available": true
+          }
+        ]
+      },
+      {
+        "product_id": "P1",
+        "revision": 1,
+        "variants": [
+          {
+            "id": "P1-red-S",
+            "color": "red",
+            "size": "S",
+            "price_cents": 1100,
+            "available": true
+          },
+          {
+            "id": "P1-red-M",
+            "color": "red",
+            "size": "M",
+            "price_cents": 1300,
+            "available": true
+          },
+          {
+            "id": "P1-blue-S",
+            "color": "blue",
+            "size": "S",
+            "price_cents": 900,
+            "available": true
+          }
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "updates": [],
+        "query": {
+          "product_id": "P0",
+          "color": "red"
+        }
+      },
+      {
+        "updates": [
+          {
+            "product_id": "P1",
+            "revision": 2,
+            "variants": [
+              {
+                "id": "P1-red-S",
+                "color": "red",
+                "size": "S",
+                "price_cents": 1150,
+                "available": false
+              },
+              {
+                "id": "P1-red-M",
+                "color": "red",
+                "size": "M",
+                "price_cents": 1350,
+                "available": true
+              },
+              {
+                "id": "P1-blue-S",
+                "color": "blue",
+                "size": "S",
+                "price_cents": 950,
+                "available": true
+              }
+            ]
+          }
+        ],
+        "query": {
+          "product_id": "P1",
+          "color": "red"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fresh-2",
+    "kind": "price",
+    "initial_observations": [
+      {
+        "product_id": "P0",
+        "revision": 1,
+        "variants": [
+          {
+            "id": "P0-red-S",
+            "color": "red",
+            "size": "S",
+            "price_cents": 1200,
+            "available": true
+          },
+          {
+            "id": "P0-red-M",
+            "color": "red",
+            "size": "M",
+            "price_cents": 1400,
+            "available": true
+          },
+          {
+            "id": "P0-blue-S",
+            "color": "blue",
+            "size": "S",
+            "price_cents": 1000,
+            "available": true
+          }
+        ]
+      },
+      {
+        "product_id": "P1",
+        "revision": 1,
+        "variants": [
+          {
+            "id": "P1-red-S",
+            "color": "red",
+            "size": "S",
+            "price_cents": 1300,
+            "available": true
+          },
+          {
+            "id": "P1-red-M",
+            "color": "red",
+            "size": "M",
+            "price_cents": 1500,
+            "available": true
+          },
+          {
+            "id": "P1-blue-S",
+            "color": "blue",
+            "size": "S",
+            "price_cents": 1100,
+            "available": true
+          }
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "updates": [],
+        "query": {
+          "product_id": "P0",
+          "color": "red"
+        }
+      },
+      {
+        "updates": [
+          {
+            "product_id": "P0",
+            "revision": 2,
+            "variants": [
+              {
+                "id": "P0-red-S",
+                "color": "red",
+                "size": "S",
+                "price_cents": 1250,
+                "available": true
+              },
+              {
+                "id": "P0-red-M",
+                "color": "red",
+                "size": "M",
+                "price_cents": 650,
+                "available": true
+              },
+              {
+                "id": "P0-blue-S",
+                "color": "blue",
+                "size": "S",
+                "price_cents": 1050,
+                "available": true
+              }
+            ]
+          }
+        ],
+        "query": {
+          "product_id": "P0",
+          "color": "red"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fresh-3",
+    "kind": "deletion",
+    "initial_observations": [
+      {
+        "product_id": "P0",
+        "revision": 1,
+        "variants": [
+          {
+            "id": "P0-red-S",
+            "color": "red",
+            "size": "S",
+            "price_cents": 1300,
+            "available": true
+          },
+          {
+            "id": "P0-red-M",
+            "color": "red",
+            "size": "M",
+            "price_cents": 1500,
+            "available": true
+          },
+          {
+            "id": "P0-blue-S",
+            "color": "blue",
+            "size": "S",
+            "price_cents": 1100,
+            "available": true
+          }
+        ]
+      },
+      {
+        "product_id": "P1",
+        "revision": 1,
+        "variants": [
+          {
+            "id": "P1-red-S",
+            "color": "red",
+            "size": "S",
+            "price_cents": 1500,
+            "available": true
+          },
+          {
+            "id": "P1-red-M",
+            "color": "red",
+            "size": "M",
+            "price_cents": 1700,
+            "available": true
+          },
+          {
+            "id": "P1-blue-S",
+            "color": "blue",
+            "size": "S",
+            "price_cents": 1300,
+            "available": true
+          }
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "updates": [],
+        "query": {
+          "product_id": "P0",
+          "color": "red"
+        }
+      },
+      {
+        "updates": [
+          {
+            "product_id": "P1",
+            "revision": 2,
+            "variants": [
+              {
+                "id": "P1-blue-S",
+                "color": "blue",
+                "size": "S",
+                "price_cents": 1150,
+                "available": true
+              }
+            ]
+          }
+        ],
+        "query": {
+          "product_id": "P1",
+          "color": "red"
+        }
+      }
+    ]
+  },
+  {
+    "id": "fresh-4",
+    "kind": "stale_revision",
+    "initial_observations": [
+      {
+        "product_id": "P0",
+        "revision": 1,
+        "variants": [
+          {
+            "id": "P0-red-S",
+            "color": "red",
+            "size": "S",
+            "price_cents": 1400,
+            "available": true
+          },
+          {
+            "id": "P0-red-M",
+            "color": "red",
+            "size": "M",
+            "price_cents": 1600,
+            "available": true
+          },
+          {
+            "id": "P0-blue-S",
+            "color": "blue",
+            "size": "S",
+            "price_cents": 1200,
+            "available": true
+          }
+        ]
+      },
+      {
+        "product_id": "P1",
+        "revision": 1,
+        "variants": [
+          {
+            "id": "P1-red-S",
+            "color": "red",
+            "size": "S",
+            "price_cents": 1700,
+            "available": true
+          },
+          {
+            "id": "P1-red-M",
+            "color": "red",
+            "size": "M",
+            "price_cents": 1900,
+            "available": true
+          },
+          {
+            "id": "P1-blue-S",
+            "color": "blue",
+            "size": "S",
+            "price_cents": 1500,
+            "available": true
+          }
+        ]
+      }
+    ],
+    "rounds": [
+      {
+        "updates": [],
+        "query": {
+          "product_id": "P0",
+          "color": "red"
+        }
+      },
+      {
+        "updates": [
+          {
+            "product_id": "P0",
+            "revision": 2,
+            "variants": [
+              {
+                "id": "P0-red-S",
+                "color": "red",
+                "size": "S",
+                "price_cents": 1450,
+                "available": true
+              },
+              {
+                "id": "P0-red-M",
+                "color": "red",
+                "size": "M",
+                "price_cents": 1650,
+                "available": true
+              },
+              {
+                "id": "P0-blue-S",
+                "color": "blue",
+                "size": "S",
+                "price_cents": 1250,
+                "available": true
+              }
+            ]
+          },
+          {
+            "product_id": "P0",
+            "revision": 1,
+            "variants": [
+              {
+                "id": "P0-red-S",
+                "color": "red",
+                "size": "S",
+                "price_cents": 600,
+                "available": true
+              },
+              {
+                "id": "P0-red-M",
+                "color": "red",
+                "size": "M",
+                "price_cents": 800,
+                "available": true
+              },
+              {
+                "id": "P0-blue-S",
+                "color": "blue",
+                "size": "S",
+                "price_cents": 400,
+                "available": true
+              }
+            ]
+          }
+        ],
+        "query": {
+          "product_id": "P0",
+          "color": "red"
+        }
+      }
+    ]
+  }
+]

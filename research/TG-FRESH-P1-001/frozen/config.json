@@ -1,0 +1,13 @@
+{
+  "experiment_id": "TG-FRESH-P1-001",
+  "model": "gpt-4.1-mini-2025-04-14",
+  "input_usd_per_million": "0.4",
+  "cached_input_usd_per_million": "0.1",
+  "output_usd_per_million": "1.6",
+  "input_ceiling": 4096,
+  "output_ceiling": 256,
+  "max_calls": 48,
+  "cap_usd": "0.10",
+  "cpu_usd_per_hour_assumption": "0.05",
+  "pricing_url": "https://developers.openai.com/api/docs/models/gpt-4.1-mini.md"
+}

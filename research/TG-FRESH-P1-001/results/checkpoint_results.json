@@ -1,0 +1,434 @@
+[
+  {
+    "task": "fresh-1",
+    "checkpoint": 0,
+    "arm": "A",
+    "correct": true,
+    "expected": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1100
+    },
+    "actual": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1100
+    }
+  },
+  {
+    "task": "fresh-1",
+    "checkpoint": 0,
+    "arm": "B",
+    "correct": true,
+    "expected": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1100
+    },
+    "actual": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1100
+    }
+  },
+  {
+    "task": "fresh-1",
+    "checkpoint": 0,
+    "arm": "C",
+    "correct": true,
+    "expected": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1100
+    },
+    "actual": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1100
+    }
+  },
+  {
+    "task": "fresh-1",
+    "checkpoint": 1,
+    "arm": "A",
+    "correct": true,
+    "expected": {
+      "product_id": "P1",
+      "revision": 2,
+      "variant_id": "P1-red-M",
+      "price_cents": 1350
+    },
+    "actual": {
+      "product_id": "P1",
+      "revision": 2,
+      "variant_id": "P1-red-M",
+      "price_cents": 1350
+    }
+  },
+  {
+    "task": "fresh-1",
+    "checkpoint": 1,
+    "arm": "B",
+    "correct": true,
+    "expected": {
+      "product_id": "P1",
+      "revision": 2,
+      "variant_id": "P1-red-M",
+      "price_cents": 1350
+    },
+    "actual": {
+      "product_id": "P1",
+      "revision": 2,
+      "variant_id": "P1-red-M",
+      "price_cents": 1350
+    }
+  },
+  {
+    "task": "fresh-1",
+    "checkpoint": 1,
+    "arm": "C",
+    "correct": true,
+    "expected": {
+      "product_id": "P1",
+      "revision": 2,
+      "variant_id": "P1-red-M",
+      "price_cents": 1350
+    },
+    "actual": {
+      "product_id": "P1",
+      "revision": 2,
+      "variant_id": "P1-red-M",
+      "price_cents": 1350
+    }
+  },
+  {
+    "task": "fresh-2",
+    "checkpoint": 0,
+    "arm": "A",
+    "correct": true,
+    "expected": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1200
+    },
+    "actual": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1200
+    }
+  },
+  {
+    "task": "fresh-2",
+    "checkpoint": 0,
+    "arm": "B",
+    "correct": true,
+    "expected": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1200
+    },
+    "actual": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1200
+    }
+  },
+  {
+    "task": "fresh-2",
+    "checkpoint": 0,
+    "arm": "C",
+    "correct": true,
+    "expected": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1200
+    },
+    "actual": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1200
+    }
+  },
+  {
+    "task": "fresh-2",
+    "checkpoint": 1,
+    "arm": "A",
+    "correct": true,
+    "expected": {
+      "product_id": "P0",
+      "revision": 2,
+      "variant_id": "P0-red-M",
+      "price_cents": 650
+    },
+    "actual": {
+      "product_id": "P0",
+      "revision": 2,
+      "variant_id": "P0-red-M",
+      "price_cents": 650
+    }
+  },
+  {
+    "task": "fresh-2",
+    "checkpoint": 1,
+    "arm": "B",
+    "correct": true,
+    "expected": {
+      "product_id": "P0",
+      "revision": 2,
+      "variant_id": "P0-red-M",
+      "price_cents": 650
+    },
+    "actual": {
+      "product_id": "P0",
+      "revision": 2,
+      "variant_id": "P0-red-M",
+      "price_cents": 650
+    }
+  },
+  {
+    "task": "fresh-2",
+    "checkpoint": 1,
+    "arm": "C",
+    "correct": true,
+    "expected": {
+      "product_id": "P0",
+      "revision": 2,
+      "variant_id": "P0-red-M",
+      "price_cents": 650
+    },
+    "actual": {
+      "product_id": "P0",
+      "revision": 2,
+      "variant_id": "P0-red-M",
+      "price_cents": 650
+    }
+  },
+  {
+    "task": "fresh-3",
+    "checkpoint": 0,
+    "arm": "A",
+    "correct": true,
+    "expected": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1300
+    },
+    "actual": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1300
+    }
+  },
+  {
+    "task": "fresh-3",
+    "checkpoint": 0,
+    "arm": "B",
+    "correct": true,
+    "expected": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1300
+    },
+    "actual": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1300
+    }
+  },
+  {
+    "task": "fresh-3",
+    "checkpoint": 0,
+    "arm": "C",
+    "correct": true,
+    "expected": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1300
+    },
+    "actual": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1300
+    }
+  },
+  {
+    "task": "fresh-3",
+    "checkpoint": 1,
+    "arm": "A",
+    "correct": true,
+    "expected": {
+      "product_id": "P1",
+      "revision": 2,
+      "variant_id": null,
+      "price_cents": null
+    },
+    "actual": {
+      "product_id": "P1",
+      "revision": 2,
+      "variant_id": null,
+      "price_cents": null
+    }
+  },
+  {
+    "task": "fresh-3",
+    "checkpoint": 1,
+    "arm": "B",
+    "correct": true,
+    "expected": {
+      "product_id": "P1",
+      "revision": 2,
+      "variant_id": null,
+      "price_cents": null
+    },
+    "actual": {
+      "product_id": "P1",
+      "revision": 2,
+      "variant_id": null,
+      "price_cents": null
+    }
+  },
+  {
+    "task": "fresh-3",
+    "checkpoint": 1,
+    "arm": "C",
+    "correct": true,
+    "expected": {
+      "product_id": "P1",
+      "revision": 2,
+      "variant_id": null,
+      "price_cents": null
+    },
+    "actual": {
+      "product_id": "P1",
+      "revision": 2,
+      "variant_id": null,
+      "price_cents": null
+    }
+  },
+  {
+    "task": "fresh-4",
+    "checkpoint": 0,
+    "arm": "A",
+    "correct": true,
+    "expected": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1400
+    },
+    "actual": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1400
+    }
+  },
+  {
+    "task": "fresh-4",
+    "checkpoint": 0,
+    "arm": "B",
+    "correct": true,
+    "expected": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1400
+    },
+    "actual": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1400
+    }
+  },
+  {
+    "task": "fresh-4",
+    "checkpoint": 0,
+    "arm": "C",
+    "correct": true,
+    "expected": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1400
+    },
+    "actual": {
+      "product_id": "P0",
+      "revision": 1,
+      "variant_id": "P0-red-S",
+      "price_cents": 1400
+    }
+  },
+  {
+    "task": "fresh-4",
+    "checkpoint": 1,
+    "arm": "A",
+    "correct": true,
+    "expected": {
+      "product_id": "P0",
+      "revision": 2,
+      "variant_id": "P0-red-S",
+      "price_cents": 1450
+    },
+    "actual": {
+      "product_id": "P0",
+      "revision": 2,
+      "variant_id": "P0-red-S",
+      "price_cents": 1450
+    }
+  },
+  {
+    "task": "fresh-4",
+    "checkpoint": 1,
+    "arm": "B",
+    "correct": true,
+    "expected": {
+      "product_id": "P0",
+      "revision": 2,
+      "variant_id": "P0-red-S",
+      "price_cents": 1450
+    },
+    "actual": {
+      "product_id": "P0",
+      "revision": 2,
+      "variant_id": "P0-red-S",
+      "price_cents": 1450
+    }
+  },
+  {
+    "task": "fresh-4",
+    "checkpoint": 1,
+    "arm": "C",
+    "correct": true,
+    "expected": {
+      "product_id": "P0",
+      "revision": 2,
+      "variant_id": "P0-red-S",
+      "price_cents": 1450
+    },
+    "actual": {
+      "product_id": "P0",
+      "revision": 2,
+      "variant_id": "P0-red-S",
+      "price_cents": 1450
+    }
+  }
+]

@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "arthrun"
+version = "0.1.0rc1"
+description = "Quality-controlled economic evaluation of AI workflows"
+authors = [{name = "Varun Danewa"}]
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = []
+
+[project.optional-dependencies]
+litellm = ["litellm==1.80.0"]
+
+[project.scripts]
+token-guard = "token_guard.demo:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+token_guard = ["example.json"]

@@ -1,0 +1,13 @@
+task,scenario,arm,correct_checkpoints,api_usd,calls,retrieval_requests
+fresh-1,availability,A,2,0.0004208,2,0
+fresh-1,availability,B,2,0.0002912,2,1
+fresh-1,availability,C,2,0.0002912,2,1
+fresh-2,price,A,2,0.0004208,2,0
+fresh-2,price,B,2,0.000290,2,0
+fresh-2,price,C,2,0.000290,2,0
+fresh-3,deletion,A,2,0.0003956,2,0
+fresh-3,deletion,B,2,0.0004040,3,2
+fresh-3,deletion,C,2,0.0004040,3,2
+fresh-4,stale_revision,A,2,0.0004588,2,0
+fresh-4,stale_revision,B,2,0.000292,2,0
+fresh-4,stale_revision,C,2,0.000292,2,0

@@ -1,0 +1,65 @@
+{
+  "audit": "PASS",
+  "paid_api_calls_by_audit": 0,
+  "network_calls_by_audit": 0,
+  "evidence": {
+    "usage": "MEASURED_LIVE",
+    "expenditure": "RECONSTRUCTED_FROM_USAGE_AND_OFFICIAL_PRICES",
+    "invoice_verified": false
+  },
+  "frozen_hashes_unchanged": true,
+  "api_usd": "0.0042504",
+  "reservation_usd": "0.098304",
+  "raw_to_minimized_api_savings_percent": "24.69339622641509433962264151",
+  "TG_incremental_api_savings_percent": "0",
+  "arm_totals": {
+    "A": {
+      "input_tokens": 3428,
+      "output_tokens": 203,
+      "cached_tokens": 0,
+      "calls": 8,
+      "cost_usd": "0.0016960",
+      "retrieval_requests": 0,
+      "prefetch_requests": 0,
+      "model_retrieval_requests": 0,
+      "extra_inference_turns": 0,
+      "controller_cpu_ns": 324304,
+      "controller_wall_ns": 311637
+    },
+    "B": {
+      "input_tokens": 2353,
+      "output_tokens": 210,
+      "cached_tokens": 0,
+      "calls": 9,
+      "cost_usd": "0.0012772",
+      "retrieval_requests": 3,
+      "prefetch_requests": 2,
+      "model_retrieval_requests": 1,
+      "extra_inference_turns": 1,
+      "controller_cpu_ns": 778252,
+      "controller_wall_ns": 713956
+    },
+    "C": {
+      "input_tokens": 2353,
+      "output_tokens": 210,
+      "cached_tokens": 0,
+      "calls": 9,
+      "cost_usd": "0.0012772",
+      "retrieval_requests": 3,
+      "prefetch_requests": 2,
+      "model_retrieval_requests": 1,
+      "extra_inference_turns": 1,
+      "controller_cpu_ns": 531802,
+      "controller_wall_ns": 524595
+    }
+  },
+  "checkpoint_correct": 24,
+  "checkpoint_count": 24,
+  "quality_failures": [],
+  "statistical_quality_equivalence_established": false,
+  "classification": "INSUFFICIENTLY_INFORMATIVE_TEST_FOR_TG_SPECIFIC_ADVANTAGE",
+  "explanation": "B/C policies and full request traces equivalent; no distinct TG mechanism exercised.",
+  "protected_looks_added": 0,
+  "protected_look_counter": 8,
+  "gates_1_and_2": "CLOSED"
+}

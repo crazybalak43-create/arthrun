@@ -1,0 +1,232 @@
+{
+  "manifest": {
+    "schema": 1,
+    "workflow": "example-workflow",
+    "dataset_revision": "synthetic-v1",
+    "verifier": "example-verifier-v1",
+    "execution_revision": "example-runtime-v1",
+    "tasks": {
+      "task-1": "d7a95dcb0e8987ea8c158eef9419c8050dbdb21fcdb9e3ac93eb4e02d9199873",
+      "task-2": "6e44b435f0a38dde676f6df094077321cb91139ced164cb008da53b82f5c9a79",
+      "task-3": "3465642333f5dd42d2a7433fed0ae9a99ba2e078b81a65aff75c4506868cb6fd"
+    },
+    "policies": {
+      "baseline": {
+        "revision": "v1",
+        "description": "Synthetic larger model on every task"
+      },
+      "candidate": {
+        "revision": "v1",
+        "description": "Synthetic smaller model; one retry and one failed task"
+      }
+    },
+    "synthetic": true
+  },
+  "prices": [
+    {
+      "model": "example-large",
+      "revision": "fictional-usd-v1",
+      "input_per_million": "2",
+      "output_per_million": "8",
+      "cached_per_million": "1"
+    },
+    {
+      "model": "example-small",
+      "revision": "fictional-usd-v1",
+      "input_per_million": "1",
+      "output_per_million": "4",
+      "cached_per_million": "0.5"
+    }
+  ],
+  "events": [
+    {
+      "event_id": "baseline-task-1-0",
+      "workflow": "example-workflow",
+      "policy": "baseline",
+      "task": "task-1",
+      "attempt": 0,
+      "model": "example-large",
+      "usage": {
+        "input_tokens": 1000,
+        "output_tokens": 200,
+        "cached_tokens": 100
+      },
+      "usage_evidence": "modeled_replay",
+      "cost_evidence": "modeled_replay",
+      "price_revision": "fictional-usd-v1",
+      "provider_cost": "0.0035",
+      "overhead": {
+        "verification": "0.0005",
+        "human": "0",
+        "tools": "0.0002",
+        "infrastructure": "0.0001"
+      },
+      "verification": "passed",
+      "verifier": "example-verifier-v1",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "baseline-task-2-0",
+      "workflow": "example-workflow",
+      "policy": "baseline",
+      "task": "task-2",
+      "attempt": 0,
+      "model": "example-large",
+      "usage": {
+        "input_tokens": 1000,
+        "output_tokens": 200,
+        "cached_tokens": 100
+      },
+      "usage_evidence": "modeled_replay",
+      "cost_evidence": "modeled_replay",
+      "price_revision": "fictional-usd-v1",
+      "provider_cost": "0.0035",
+      "overhead": {
+        "verification": "0.0005",
+        "human": "0",
+        "tools": "0.0002",
+        "infrastructure": "0.0001"
+      },
+      "verification": "passed",
+      "verifier": "example-verifier-v1",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "baseline-task-3-0",
+      "workflow": "example-workflow",
+      "policy": "baseline",
+      "task": "task-3",
+      "attempt": 0,
+      "model": "example-large",
+      "usage": {
+        "input_tokens": 1000,
+        "output_tokens": 200,
+        "cached_tokens": 100
+      },
+      "usage_evidence": "modeled_replay",
+      "cost_evidence": "modeled_replay",
+      "price_revision": "fictional-usd-v1",
+      "provider_cost": "0.0035",
+      "overhead": {
+        "verification": "0.0005",
+        "human": "0",
+        "tools": "0.0002",
+        "infrastructure": "0.0001"
+      },
+      "verification": "passed",
+      "verifier": "example-verifier-v1",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "candidate-task-1-0",
+      "workflow": "example-workflow",
+      "policy": "candidate",
+      "task": "task-1",
+      "attempt": 0,
+      "model": "example-small",
+      "usage": {
+        "input_tokens": 1000,
+        "output_tokens": 200,
+        "cached_tokens": 100
+      },
+      "usage_evidence": "modeled_replay",
+      "cost_evidence": "modeled_replay",
+      "price_revision": "fictional-usd-v1",
+      "provider_cost": "0.00175",
+      "overhead": {
+        "verification": "0.0005",
+        "human": "0",
+        "tools": "0.0002",
+        "infrastructure": "0.0001"
+      },
+      "verification": "passed",
+      "verifier": "example-verifier-v1",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "candidate-task-2-0",
+      "workflow": "example-workflow",
+      "policy": "candidate",
+      "task": "task-2",
+      "attempt": 0,
+      "model": "example-small",
+      "usage": {
+        "input_tokens": 1000,
+        "output_tokens": 200,
+        "cached_tokens": 100
+      },
+      "usage_evidence": "modeled_replay",
+      "cost_evidence": "modeled_replay",
+      "price_revision": "fictional-usd-v1",
+      "provider_cost": "0.00175",
+      "overhead": {
+        "verification": "0.0005",
+        "human": "0",
+        "tools": "0.0002",
+        "infrastructure": "0.0001"
+      },
+      "verification": "incomplete",
+      "verifier": "example-verifier-v1",
+      "terminal": false,
+      "synthetic": true
+    },
+    {
+      "event_id": "candidate-task-2-1",
+      "workflow": "example-workflow",
+      "policy": "candidate",
+      "task": "task-2",
+      "attempt": 1,
+      "model": "example-small",
+      "usage": {
+        "input_tokens": 1000,
+        "output_tokens": 200,
+        "cached_tokens": 100
+      },
+      "usage_evidence": "modeled_replay",
+      "cost_evidence": "modeled_replay",
+      "price_revision": "fictional-usd-v1",
+      "provider_cost": "0.00175",
+      "overhead": {
+        "verification": "0.0005",
+        "human": "0",
+        "tools": "0.0002",
+        "infrastructure": "0.0001"
+      },
+      "verification": "passed",
+      "verifier": "example-verifier-v1",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "candidate-task-3-0",
+      "workflow": "example-workflow",
+      "policy": "candidate",
+      "task": "task-3",
+      "attempt": 0,
+      "model": "example-small",
+      "usage": {
+        "input_tokens": 1000,
+        "output_tokens": 200,
+        "cached_tokens": 100
+      },
+      "usage_evidence": "modeled_replay",
+      "cost_evidence": "modeled_replay",
+      "price_revision": "fictional-usd-v1",
+      "provider_cost": "0.00175",
+      "overhead": {
+        "verification": "0.0005",
+        "human": "0",
+        "tools": "0.0002",
+        "infrastructure": "0.0001"
+      },
+      "verification": "failed",
+      "verifier": "example-verifier-v1",
+      "terminal": true,
+      "synthetic": true
+    }
+  ]
+}

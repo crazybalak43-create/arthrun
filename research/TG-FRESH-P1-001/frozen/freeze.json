@@ -1,0 +1,19 @@
+{
+  "experiment_id": "TG-FRESH-P1-001",
+  "frozen_at_utc": "2026-12-06T05:10:58.893689+00:00",
+  "inference_calls_before_freeze": 0,
+  "max_combined_api_usd": "0.098304",
+  "sha256": {
+    "PROTOCOL.md": "dc28de48188fb825564a53b75df3d05fc70c981c84df193a92f491c4d51e690a",
+    "README.md": "1fa00fa530c526d4254995f7434a503508c01019be22b265b8547947deff3b72",
+    "config.json": "265ff4f440c7b75d7722fb7a3e75ff3a4862f7d79167ec9b5279827875477cf8",
+    "tasks.json": "c7a722f8cf694f7a4ad9a19717a5438cad6647ab6b9212daeaa60ae4e663d646",
+    "make_data.py": "406ec321fd546c1bd6c06e6915ed9a97abddb1cca5a881de0e05f73e9395d2ea",
+    "controller.py": "7ba3c00f2255507d82f233a8da66846334de6af58eda3ab4f8bb485469cbf979",
+    "budget_guard.py": "f051c5f56c9f9bbdf43534adb83e88ec5d1a060d51a2eb9a04bd9bed758b7345",
+    "run.py": "484c10d39c7b4de614002811259a5980b788797e06b0d60f23656bb1cab2335b",
+    "verify.py": "4d8f020c2d2cb23e122182ce58811afa19846c1dadeda863142087320f10c0f2",
+    "summarize.py": "4462803db2eb30ed4b456976b129431401714b26fe9e0bd194284aab34798504",
+    "check_offline.py": "3e9850f99bbf7b445dde9e954e3bdf0886fe0fd419edf136d042bf642366d6d2"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "original_private_record_sha256": "0f468e976d44db2bb108840a4d146c2897f6b6bce0881a6d0cd27cb36fcac789",
+  "public_record_sha256": "4d5862de9b37a47e5142bd705693bf9142c5e6a2ea8f81ee583ef9c873fcf010",
+  "redacted_response_fields": {
+    "id": 26,
+    "system_fingerprint": 26,
+    "created": 26
+  },
+  "unchanged_evidence": [
+    "all dispatched request bodies",
+    "all provider usage objects",
+    "model identifiers",
+    "service tiers",
+    "all response choices/content",
+    "slot/task/arm pairing",
+    "latency measurements"
+  ],
+  "not_distributed": [
+    "original provider response identifiers and infrastructure fingerprints",
+    "full third-party model documentation snapshot",
+    "private setup chat and screenshots",
+    "credentials and account configuration"
+  ],
+  "original_private_asset_preserved": true
+}

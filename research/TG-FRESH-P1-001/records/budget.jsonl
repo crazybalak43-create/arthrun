@@ -1,0 +1,75 @@
+{"event": "init", "cap_usd": "0.10"}
+{"event": "reserved", "call_id": "0", "bound_usd": "0.002048", "total_reserved_usd": "0.002048"}
+{"event": "reserved", "call_id": "1", "bound_usd": "0.002048", "total_reserved_usd": "0.004096"}
+{"event": "reserved", "call_id": "2", "bound_usd": "0.002048", "total_reserved_usd": "0.006144"}
+{"event": "reserved", "call_id": "3", "bound_usd": "0.002048", "total_reserved_usd": "0.008192"}
+{"event": "reserved", "call_id": "4", "bound_usd": "0.002048", "total_reserved_usd": "0.010240"}
+{"event": "reserved", "call_id": "5", "bound_usd": "0.002048", "total_reserved_usd": "0.012288"}
+{"event": "reserved", "call_id": "6", "bound_usd": "0.002048", "total_reserved_usd": "0.014336"}
+{"event": "reserved", "call_id": "7", "bound_usd": "0.002048", "total_reserved_usd": "0.016384"}
+{"event": "reserved", "call_id": "8", "bound_usd": "0.002048", "total_reserved_usd": "0.018432"}
+{"event": "reserved", "call_id": "9", "bound_usd": "0.002048", "total_reserved_usd": "0.020480"}
+{"event": "reserved", "call_id": "10", "bound_usd": "0.002048", "total_reserved_usd": "0.022528"}
+{"event": "reserved", "call_id": "11", "bound_usd": "0.002048", "total_reserved_usd": "0.024576"}
+{"event": "reserved", "call_id": "12", "bound_usd": "0.002048", "total_reserved_usd": "0.026624"}
+{"event": "reserved", "call_id": "13", "bound_usd": "0.002048", "total_reserved_usd": "0.028672"}
+{"event": "reserved", "call_id": "14", "bound_usd": "0.002048", "total_reserved_usd": "0.030720"}
+{"event": "reserved", "call_id": "15", "bound_usd": "0.002048", "total_reserved_usd": "0.032768"}
+{"event": "reserved", "call_id": "16", "bound_usd": "0.002048", "total_reserved_usd": "0.034816"}
+{"event": "reserved", "call_id": "17", "bound_usd": "0.002048", "total_reserved_usd": "0.036864"}
+{"event": "reserved", "call_id": "18", "bound_usd": "0.002048", "total_reserved_usd": "0.038912"}
+{"event": "reserved", "call_id": "19", "bound_usd": "0.002048", "total_reserved_usd": "0.040960"}
+{"event": "reserved", "call_id": "20", "bound_usd": "0.002048", "total_reserved_usd": "0.043008"}
+{"event": "reserved", "call_id": "21", "bound_usd": "0.002048", "total_reserved_usd": "0.045056"}
+{"event": "reserved", "call_id": "22", "bound_usd": "0.002048", "total_reserved_usd": "0.047104"}
+{"event": "reserved", "call_id": "23", "bound_usd": "0.002048", "total_reserved_usd": "0.049152"}
+{"event": "reserved", "call_id": "24", "bound_usd": "0.002048", "total_reserved_usd": "0.051200"}
+{"event": "reserved", "call_id": "25", "bound_usd": "0.002048", "total_reserved_usd": "0.053248"}
+{"event": "reserved", "call_id": "26", "bound_usd": "0.002048", "total_reserved_usd": "0.055296"}
+{"event": "reserved", "call_id": "27", "bound_usd": "0.002048", "total_reserved_usd": "0.057344"}
+{"event": "reserved", "call_id": "28", "bound_usd": "0.002048", "total_reserved_usd": "0.059392"}
+{"event": "reserved", "call_id": "29", "bound_usd": "0.002048", "total_reserved_usd": "0.061440"}
+{"event": "reserved", "call_id": "30", "bound_usd": "0.002048", "total_reserved_usd": "0.063488"}
+{"event": "reserved", "call_id": "31", "bound_usd": "0.002048", "total_reserved_usd": "0.065536"}
+{"event": "reserved", "call_id": "32", "bound_usd": "0.002048", "total_reserved_usd": "0.067584"}
+{"event": "reserved", "call_id": "33", "bound_usd": "0.002048", "total_reserved_usd": "0.069632"}
+{"event": "reserved", "call_id": "34", "bound_usd": "0.002048", "total_reserved_usd": "0.071680"}
+{"event": "reserved", "call_id": "35", "bound_usd": "0.002048", "total_reserved_usd": "0.073728"}
+{"event": "reserved", "call_id": "36", "bound_usd": "0.002048", "total_reserved_usd": "0.075776"}
+{"event": "reserved", "call_id": "37", "bound_usd": "0.002048", "total_reserved_usd": "0.077824"}
+{"event": "reserved", "call_id": "38", "bound_usd": "0.002048", "total_reserved_usd": "0.079872"}
+{"event": "reserved", "call_id": "39", "bound_usd": "0.002048", "total_reserved_usd": "0.081920"}
+{"event": "reserved", "call_id": "40", "bound_usd": "0.002048", "total_reserved_usd": "0.083968"}
+{"event": "reserved", "call_id": "41", "bound_usd": "0.002048", "total_reserved_usd": "0.086016"}
+{"event": "reserved", "call_id": "42", "bound_usd": "0.002048", "total_reserved_usd": "0.088064"}
+{"event": "reserved", "call_id": "43", "bound_usd": "0.002048", "total_reserved_usd": "0.090112"}
+{"event": "reserved", "call_id": "44", "bound_usd": "0.002048", "total_reserved_usd": "0.092160"}
+{"event": "reserved", "call_id": "45", "bound_usd": "0.002048", "total_reserved_usd": "0.094208"}
+{"event": "reserved", "call_id": "46", "bound_usd": "0.002048", "total_reserved_usd": "0.096256"}
+{"event": "reserved", "call_id": "47", "bound_usd": "0.002048", "total_reserved_usd": "0.098304"}
+{"event": "usage", "call_id": "0", "input_tokens": 376, "output_tokens": 26, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.000192"}
+{"event": "usage", "call_id": "1", "input_tokens": 260, "output_tokens": 26, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.0001456"}
+{"event": "usage", "call_id": "2", "input_tokens": 260, "output_tokens": 26, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.0001456"}
+{"event": "usage", "call_id": "3", "input_tokens": 260, "output_tokens": 26, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.0001456"}
+{"event": "usage", "call_id": "4", "input_tokens": 260, "output_tokens": 26, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.0001456"}
+{"event": "usage", "call_id": "5", "input_tokens": 468, "output_tokens": 26, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.0002288"}
+{"event": "usage", "call_id": "6", "input_tokens": 261, "output_tokens": 26, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.000146"}
+{"event": "usage", "call_id": "7", "input_tokens": 261, "output_tokens": 26, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.000146"}
+{"event": "usage", "call_id": "8", "input_tokens": 378, "output_tokens": 26, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.0001928"}
+{"event": "usage", "call_id": "9", "input_tokens": 260, "output_tokens": 25, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.000144"}
+{"event": "usage", "call_id": "10", "input_tokens": 470, "output_tokens": 25, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.000228"}
+{"event": "usage", "call_id": "11", "input_tokens": 260, "output_tokens": 25, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.000144"}
+{"event": "usage", "call_id": "12", "input_tokens": 261, "output_tokens": 26, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.000146"}
+{"event": "usage", "call_id": "13", "input_tokens": 378, "output_tokens": 26, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.0001928"}
+{"event": "usage", "call_id": "14", "input_tokens": 261, "output_tokens": 26, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.000146"}
+{"event": "usage", "call_id": "15", "input_tokens": 419, "output_tokens": 22, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.0002028"}
+{"event": "usage", "call_id": "16", "input_tokens": 233, "output_tokens": 7, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.0001044"}
+{"event": "usage", "call_id": "17", "input_tokens": 296, "output_tokens": 22, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.0001536"}
+{"event": "usage", "call_id": "18", "input_tokens": 233, "output_tokens": 7, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.0001044"}
+{"event": "usage", "call_id": "19", "input_tokens": 296, "output_tokens": 22, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.0001536"}
+{"event": "usage", "call_id": "20", "input_tokens": 378, "output_tokens": 26, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.0001928"}
+{"event": "usage", "call_id": "21", "input_tokens": 261, "output_tokens": 26, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.000146"}
+{"event": "usage", "call_id": "22", "input_tokens": 261, "output_tokens": 26, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.000146"}
+{"event": "usage", "call_id": "23", "input_tokens": 261, "output_tokens": 26, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.000146"}
+{"event": "usage", "call_id": "24", "input_tokens": 261, "output_tokens": 26, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.000146"}
+{"event": "usage", "call_id": "25", "input_tokens": 561, "output_tokens": 26, "cached_tokens": 0, "undiscounted_cost_ceiling_usd": "0.000266"}
