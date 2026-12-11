@@ -104,3 +104,7 @@ The `token_guard` import and `token-guard` CLI remain stable legacy identifiers.
 
 See [release notes](docs/release-notes-v0.1.0rc1.md) and
 [research status](docs/research-status.md) for exact evidence and limits.
+
+## Evidence-readiness preflight
+
+`token-guard --readiness examples/readiness.json` checks an invented evidence bundle using the existing matched evaluator plus provenance, source-group, cost-scope and decision-time prerequisites. It returns actionable missing-evidence reasons, not a score or savings certificate. See [evidence readiness](docs/evidence-readiness.md) for the contract and telemetry export limitations. The example is supplied in the source checkout, not as private research data.

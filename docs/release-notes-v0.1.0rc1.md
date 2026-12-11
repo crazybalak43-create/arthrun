@@ -27,3 +27,9 @@ Original code and invented fixture are MIT; research provenance/licensing bounda
 ## Personal source-only launch
 
 Maintainer: Varun Danewa. Token Guard is the historical research codename. Source package metadata now uses arthrun; existing token_guard imports and token-guard CLI are preserved. Root MIT attribution uses the supplied personal legal name; frozen historical notices are unchanged. This release supplies source and preserved research evidence, with no newly rebuilt or newly branded wheel. Older verification/build receipts describe their original artifacts. No company or registered trademark is claimed.
+
+## Unreleased engineering addition
+
+Evidence-readiness preflight reuses matched evaluation and exact accounting; adds caller-attested provenance, grouping, quality/cost-scope, temporal and observed-alternative checks. Existing CLI/demo preserved; new `--readiness FILE` is offline. No real savings, independence, equal-quality certification or new telemetry integration is claimed.
+
+Addition verification: 102 tests pass with the pinned optional SDK environment on Windows/Python 3.13; eight frozen research integrity tests pass separately. Fresh installed CLI positive example and legacy demo exit 0; missing-quality example exits 2. No provider calls.

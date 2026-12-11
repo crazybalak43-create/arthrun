@@ -17,7 +17,15 @@ def load_example():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", default="demo-output")
+    parser.add_argument("--readiness", metavar="FILE", help="Check evidence prerequisites for an exported manifest/events/prices/evidence JSON bundle")
     args = parser.parse_args()
+    if args.readiness:
+        from .readiness import readiness
+        bundle = json.loads(Path(args.readiness).read_text(encoding="utf-8"))
+        prices = {(p["model"], p["revision"]): Price(**p) for p in bundle["prices"]}
+        report = readiness(bundle["manifest"], [Event.from_dict(e) for e in bundle["events"]], prices, bundle["evidence"])
+        print(json.dumps(report, indent=2))
+        return 2 if report["reasons"] else 0
     data = load_example()
     target = Path(args.output)
     target.mkdir(parents=True, exist_ok=True)
@@ -42,4 +50,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
