@@ -35,6 +35,7 @@ def readiness(manifest, events, prices, evidence):
         raise Invalid("executions must be a list")
     ids = set()
     observed = set()
+    task_labels = {}
     for i, row in enumerate(rows):
         exact(row, {"event_id", "task", "source_sha256", "runtime_sha256", "label_revision", "runtime_label_revision"})
         identity(row["event_id"])
@@ -49,6 +50,9 @@ def readiness(manifest, events, prices, evidence):
             block("runtime_identity", f"executions/{i}", "Supply matching historical input hashes; contemporary source identity alone is insufficient.")
         if not row["label_revision"] or row["label_revision"] != row["runtime_label_revision"]:
             block("historical_labels", f"executions/{i}", "Bind the reference labels to the historical runtime version.")
+        if row["task"] in task_labels and row["label_revision"] != task_labels[row["task"]]:
+            block("comparison_labels", f"executions/{i}", "Use the same comparison-label revision for every policy and attempt of this matched task; retain historical references separately.")
+        task_labels.setdefault(row["task"], row["label_revision"])
     if ids != {e.event_id for e in events} or observed != set(manifest["tasks"]):
         block("execution_coverage", "executions", "Bind every ledger attempt exactly once to the complete task population.")
     groups = evidence["groups"]

@@ -1,0 +1,206 @@
+{
+  "manifest": {
+    "schema": 1,
+    "workflow": "invented-example",
+    "dataset_revision": "invented-v1",
+    "verifier": "invented-boolean",
+    "execution_revision": "invented-runtime",
+    "tasks": {
+      "task-1": "24356688a23078b702e069e36d8e2c6d8202221890cafa7e8676d4fba6d28043",
+      "task-2": "dda78926b3db38145251387e09c496230dacd89942427caf6cda8c5887cfc193"
+    },
+    "policies": {
+      "baseline": {
+        "revision": "v1",
+        "description": "Invented baseline"
+      },
+      "candidate": {
+        "revision": "v1",
+        "description": "Invented candidate"
+      }
+    },
+    "synthetic": true
+  },
+  "events": [
+    {
+      "event_id": "generation-0",
+      "manifest_sha256": "17cc36101e8fba579668543c017860cd018ab2c1162329995aef64369ff80944",
+      "workflow": "invented-example",
+      "policy": "baseline",
+      "task": "task-1",
+      "attempt": 0,
+      "model": "invented-model",
+      "usage": null,
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.04",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0.003",
+        "tools": "0.001",
+        "infrastructure": "0.001"
+      },
+      "verification": "passed",
+      "verifier": "invented-boolean",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "generation-1",
+      "manifest_sha256": "17cc36101e8fba579668543c017860cd018ab2c1162329995aef64369ff80944",
+      "workflow": "invented-example",
+      "policy": "baseline",
+      "task": "task-2",
+      "attempt": 0,
+      "model": "invented-model",
+      "usage": null,
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.04",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0.003",
+        "tools": "0.001",
+        "infrastructure": "0.001"
+      },
+      "verification": "passed",
+      "verifier": "invented-boolean",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "generation-2",
+      "manifest_sha256": "17cc36101e8fba579668543c017860cd018ab2c1162329995aef64369ff80944",
+      "workflow": "invented-example",
+      "policy": "candidate",
+      "task": "task-1",
+      "attempt": 0,
+      "model": "invented-model",
+      "usage": null,
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.01",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0.003",
+        "tools": "0.001",
+        "infrastructure": "0.001"
+      },
+      "verification": "passed",
+      "verifier": "invented-boolean",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "generation-3",
+      "manifest_sha256": "17cc36101e8fba579668543c017860cd018ab2c1162329995aef64369ff80944",
+      "workflow": "invented-example",
+      "policy": "candidate",
+      "task": "task-2",
+      "attempt": 0,
+      "model": "invented-model",
+      "usage": null,
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.01",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0.003",
+        "tools": "0.001",
+        "infrastructure": "0.001"
+      },
+      "verification": "incomplete",
+      "verifier": "invented-boolean",
+      "terminal": false,
+      "synthetic": true
+    },
+    {
+      "event_id": "generation-4",
+      "manifest_sha256": "17cc36101e8fba579668543c017860cd018ab2c1162329995aef64369ff80944",
+      "workflow": "invented-example",
+      "policy": "candidate",
+      "task": "task-2",
+      "attempt": 1,
+      "model": "invented-model",
+      "usage": null,
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.01",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0.003",
+        "tools": "0.001",
+        "infrastructure": "0.001"
+      },
+      "verification": "failed",
+      "verifier": "invented-boolean",
+      "terminal": true,
+      "synthetic": true
+    }
+  ],
+  "prices": [],
+  "evidence": {
+    "schema": 1,
+    "comparison": "static",
+    "executions": [
+      {
+        "event_id": "generation-0",
+        "task": "task-1",
+        "source_sha256": "24356688a23078b702e069e36d8e2c6d8202221890cafa7e8676d4fba6d28043",
+        "runtime_sha256": "24356688a23078b702e069e36d8e2c6d8202221890cafa7e8676d4fba6d28043",
+        "label_revision": "invented-label",
+        "runtime_label_revision": "invented-label"
+      },
+      {
+        "event_id": "generation-1",
+        "task": "task-2",
+        "source_sha256": "dda78926b3db38145251387e09c496230dacd89942427caf6cda8c5887cfc193",
+        "runtime_sha256": "dda78926b3db38145251387e09c496230dacd89942427caf6cda8c5887cfc193",
+        "label_revision": "invented-label",
+        "runtime_label_revision": "invented-label"
+      },
+      {
+        "event_id": "generation-2",
+        "task": "task-1",
+        "source_sha256": "24356688a23078b702e069e36d8e2c6d8202221890cafa7e8676d4fba6d28043",
+        "runtime_sha256": "24356688a23078b702e069e36d8e2c6d8202221890cafa7e8676d4fba6d28043",
+        "label_revision": "invented-label",
+        "runtime_label_revision": "invented-label"
+      },
+      {
+        "event_id": "generation-3",
+        "task": "task-2",
+        "source_sha256": "dda78926b3db38145251387e09c496230dacd89942427caf6cda8c5887cfc193",
+        "runtime_sha256": "dda78926b3db38145251387e09c496230dacd89942427caf6cda8c5887cfc193",
+        "label_revision": "invented-label",
+        "runtime_label_revision": "invented-label"
+      },
+      {
+        "event_id": "generation-4",
+        "task": "task-2",
+        "source_sha256": "dda78926b3db38145251387e09c496230dacd89942427caf6cda8c5887cfc193",
+        "runtime_sha256": "dda78926b3db38145251387e09c496230dacd89942427caf6cda8c5887cfc193",
+        "label_revision": "invented-label",
+        "runtime_label_revision": "invented-label"
+      }
+    ],
+    "groups": {
+      "task-1": "task-1",
+      "task-2": "task-2"
+    },
+    "group_certification": "invented-reference",
+    "quality_verification": "invented-reference",
+    "cost_scope": {
+      "complete": true,
+      "allocation_reference": "invented-reference",
+      "nonoverlap_reference": "invented-reference"
+    },
+    "decisions": [],
+    "alternatives": []
+  }
+}

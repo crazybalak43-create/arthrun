@@ -29,6 +29,15 @@ The second command verifies the preserved public ZIP and integrated evidence, th
 
 Optional LiteLLM adapter: `python -m pip install -c constraints-litellm.txt '.[litellm]'`. Only SDK **1.80.0** is contract-tested, using real SDK classes and mock completions. This historical compatibility baseline is not a recommendation to downgrade a production gateway. Streaming, internal retries/fallbacks and broader provider billing require additional integration work. See [adapter contract](docs/litellm.md).
 
+## Import Langfuse exports offline
+
+After installation, `arthrun-import-langfuse` converts supported enriched JSONL or
+gzip exports into matched evidence bundles and reports readiness blockers. It can
+follow local completed-export manifests, check file sizes/counts, and retain
+retries and unknown costs. See the [worked example and limitations](docs/langfuse.md).
+This engineering preview is tested with constructed fixtures, not a genuine
+customer export. It does not certify savings or equal quality.
+
 ## What it evaluates
 
 - Request-level model/usage/cache accounting, explicit retries, workflow identity and verifier outcomes.

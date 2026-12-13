@@ -29,6 +29,41 @@ class ReadinessTests(unittest.TestCase):
         self.b["evidence"]["executions"][0]["runtime_sha256"]=None;self.assertIn("runtime_identity",self.codes())
     def test_historical_labels(self):
         self.b["evidence"]["executions"][0]["runtime_label_revision"]="other";self.assertIn("historical_labels",self.codes())
+    def test_cross_policy_label_revisions(self):
+        task = next(iter(self.b["manifest"]["tasks"]))
+        policies = {e["event_id"]: e["policy"] for e in self.b["events"]}
+        for row in self.b["evidence"]["executions"]:
+            if row["task"] == task and policies[row["event_id"]] == "candidate":
+                row["label_revision"] = row["runtime_label_revision"] = "invented-v2"
+        codes = self.codes()
+        self.assertIn("comparison_labels", codes)
+        self.assertNotIn("historical_labels", codes)
+    def test_distinct_tasks_may_have_distinct_labels(self):
+        for row in self.b["evidence"]["executions"]:
+            row["label_revision"] = row["runtime_label_revision"] = "labels-" + row["task"]
+        self.assertFalse(self.codes())
+    def test_consistent_revised_labels_for_one_task(self):
+        task = next(iter(self.b["manifest"]["tasks"]))
+        for row in self.b["evidence"]["executions"]:
+            if row["task"] == task:
+                row["label_revision"] = row["runtime_label_revision"] = "invented-v2"
+        self.assertFalse(self.codes())
+    def test_separate_comparisons_preserve_reference_identities(self):
+        original = copy.deepcopy(self.b)
+        self.assertFalse(self.codes())
+        for row in self.b["evidence"]["executions"]:
+            row["label_revision"] = row["runtime_label_revision"] = "separately-scored-v2"
+        rescored = copy.deepcopy(self.b)
+        self.assertFalse(self.codes())
+        self.assertEqual(self.b, rescored)
+        self.b = copy.deepcopy(original)
+        self.assertFalse(self.codes())
+        self.assertEqual(self.b, original)
+    def test_retry_label_revision_must_match_task(self):
+        retry = next(e for e in self.b["events"] if e["attempt"] > 0)
+        row = next(r for r in self.b["evidence"]["executions"] if r["event_id"] == retry["event_id"])
+        row["label_revision"] = row["runtime_label_revision"] = "invented-retry-v2"
+        self.assertIn("comparison_labels", self.codes())
     def test_quality_unknown(self):
         self.b["evidence"]["quality_verification"]=None;self.assertIn("quality_unknown",self.codes())
     def test_quality_difference(self):

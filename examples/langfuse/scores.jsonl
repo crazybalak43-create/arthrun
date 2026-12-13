@@ -1,0 +1,4 @@
+{"project_id": "invented-project", "id": "score-0", "trace_id": "trace-0", "observation_id": null, "session_id": null, "dataset_run_id": null, "name": "verified", "data_type": "BOOLEAN", "source": "API", "value": 1}
+{"project_id": "invented-project", "id": "score-1", "trace_id": "trace-1", "observation_id": null, "session_id": null, "dataset_run_id": null, "name": "verified", "data_type": "BOOLEAN", "source": "API", "value": 1}
+{"project_id": "invented-project", "id": "score-2", "trace_id": "trace-2", "observation_id": null, "session_id": null, "dataset_run_id": null, "name": "verified", "data_type": "BOOLEAN", "source": "API", "value": 1}
+{"project_id": "invented-project", "id": "score-4", "trace_id": "trace-4", "observation_id": null, "session_id": null, "dataset_run_id": null, "name": "verified", "data_type": "BOOLEAN", "source": "API", "value": 0}

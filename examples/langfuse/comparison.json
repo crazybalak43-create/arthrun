@@ -1,0 +1,29 @@
+{
+  "manifest_sha256": "17cc36101e8fba579668543c017860cd018ab2c1162329995aef64369ff80944",
+  "synthetic": true,
+  "evidence": [
+    [
+      "estimate",
+      "estimate"
+    ]
+  ],
+  "policies": {
+    "baseline": {
+      "fully_loaded_usd": "0.100",
+      "tasks": 2,
+      "verified_successes": 2,
+      "success_rate": "1",
+      "attempts": 2,
+      "cost_per_verified_success_usd": "0.050"
+    },
+    "candidate": {
+      "fully_loaded_usd": "0.060",
+      "tasks": 2,
+      "verified_successes": 1,
+      "success_rate": "0.5",
+      "attempts": 3,
+      "cost_per_verified_success_usd": "0.060"
+    }
+  },
+  "interpretation": "Descriptive matched-task evaluation; no causal or commercial savings claim."
+}

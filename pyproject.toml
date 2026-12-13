@@ -17,6 +17,7 @@ litellm = ["litellm==1.80.0"]
 
 [project.scripts]
 token-guard = "token_guard.demo:main"
+arthrun-import-langfuse = "token_guard.langfuse:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

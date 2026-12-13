@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "project_id": "invented-project",
+  "score_name": "verified",
+  "manifest": {
+    "schema": 1,
+    "workflow": "invented-example",
+    "dataset_revision": "invented-v1",
+    "verifier": "invented-boolean",
+    "execution_revision": "invented-runtime",
+    "tasks": {
+      "task-1": "24356688a23078b702e069e36d8e2c6d8202221890cafa7e8676d4fba6d28043",
+      "task-2": "dda78926b3db38145251387e09c496230dacd89942427caf6cda8c5887cfc193"
+    },
+    "policies": {
+      "baseline": {
+        "revision": "v1",
+        "description": "Invented baseline"
+      },
+      "candidate": {
+        "revision": "v1",
+        "description": "Invented candidate"
+      }
+    },
+    "synthetic": true
+  },
+  "groups": {
+    "task-1": "task-1",
+    "task-2": "task-2"
+  },
+  "group_certification": "invented-reference",
+  "quality_verification": "invented-reference",
+  "cost_scope": {
+    "complete": true,
+    "allocation_reference": "invented-reference",
+    "nonoverlap_reference": "invented-reference"
+  },
+  "attempts_complete": true,
+  "attempts": [
+    {
+      "trace_id": "trace-0",
+      "policy": "baseline",
+      "task": "task-1",
+      "attempt": 0,
+      "terminal": true,
+      "runtime_sha256": "24356688a23078b702e069e36d8e2c6d8202221890cafa7e8676d4fba6d28043",
+      "label_revision": "invented-label",
+      "runtime_label_revision": "invented-label",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0.003",
+        "tools": "0.001",
+        "infrastructure": "0.001"
+      },
+      "score_id": "score-0",
+      "zero_provider_cost_verified": false
+    },
+    {
+      "trace_id": "trace-1",
+      "policy": "baseline",
+      "task": "task-2",
+      "attempt": 0,
+      "terminal": true,
+      "runtime_sha256": "dda78926b3db38145251387e09c496230dacd89942427caf6cda8c5887cfc193",
+      "label_revision": "invented-label",
+      "runtime_label_revision": "invented-label",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0.003",
+        "tools": "0.001",
+        "infrastructure": "0.001"
+      },
+      "score_id": "score-1",
+      "zero_provider_cost_verified": false
+    },
+    {
+      "trace_id": "trace-2",
+      "policy": "candidate",
+      "task": "task-1",
+      "attempt": 0,
+      "terminal": true,
+      "runtime_sha256": "24356688a23078b702e069e36d8e2c6d8202221890cafa7e8676d4fba6d28043",
+      "label_revision": "invented-label",
+      "runtime_label_revision": "invented-label",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0.003",
+        "tools": "0.001",
+        "infrastructure": "0.001"
+      },
+      "score_id": "score-2",
+      "zero_provider_cost_verified": false
+    },
+    {
+      "trace_id": "trace-3",
+      "policy": "candidate",
+      "task": "task-2",
+      "attempt": 0,
+      "terminal": false,
+      "runtime_sha256": "dda78926b3db38145251387e09c496230dacd89942427caf6cda8c5887cfc193",
+      "label_revision": "invented-label",
+      "runtime_label_revision": "invented-label",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0.003",
+        "tools": "0.001",
+        "infrastructure": "0.001"
+      },
+      "score_id": null,
+      "zero_provider_cost_verified": false
+    },
+    {
+      "trace_id": "trace-4",
+      "policy": "candidate",
+      "task": "task-2",
+      "attempt": 1,
+      "terminal": true,
+      "runtime_sha256": "dda78926b3db38145251387e09c496230dacd89942427caf6cda8c5887cfc193",
+      "label_revision": "invented-label",
+      "runtime_label_revision": "invented-label",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0.003",
+        "tools": "0.001",
+        "infrastructure": "0.001"
+      },
+      "score_id": "score-4",
+      "zero_provider_cost_verified": false
+    }
+  ]
+}

@@ -15,6 +15,9 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: token-guard --output demo-output
       - run: token-guard --readiness examples/readiness.json
+      - run: arthrun-import-langfuse --observations examples/langfuse/observations.jsonl --scores examples/langfuse/scores.jsonl --mapping examples/langfuse/mapping.json --out langfuse-bundle.json > langfuse-report.json
+      - run: python -c "import json; r=json.load(open('langfuse-report.json')); assert r['events']==5; assert {'quality_outcomes_differ','task_quality_mismatch'} <= {x['code'] for x in r['readiness']['reasons']}"
+      - run: python tools/qualify_langfuse.py
       - run: python tools/check_research.py
       - run: python tools/audit.py
   litellm-contract:
