@@ -1,5 +1,6 @@
 """Matched finite-task comparison; reject incomplete populations and accounting."""
 from collections import defaultdict
+from copy import deepcopy
 from decimal import Decimal
 from .core import Invalid, Event, exact, identity, fingerprint, Price, decimal_context
 
@@ -28,7 +29,9 @@ def validate_manifest(m):
 
 @decimal_context
 def compare(manifest, events, prices):
+    manifest = deepcopy(manifest)
     validate_manifest(manifest)
+    manifest_sha256 = fingerprint(manifest)
     groups = defaultdict(list)
     ids = set()
     evidence = set()
@@ -37,7 +40,7 @@ def compare(manifest, events, prices):
         if e.event_id in ids:
             raise Invalid("duplicate event")
         ids.add(e.event_id)
-        if (e.manifest_sha256 != fingerprint(manifest) or e.workflow != manifest["workflow"] or e.verifier != manifest["verifier"]
+        if (e.manifest_sha256 != manifest_sha256 or e.workflow != manifest["workflow"] or e.verifier != manifest["verifier"]
                 or e.synthetic != manifest["synthetic"] or e.policy not in manifest["policies"]
                 or e.task not in manifest["tasks"]):
             raise Invalid("event outside matched manifest")
@@ -69,6 +72,6 @@ def compare(manifest, events, prices):
         report[policy] = dict(fully_loaded_usd=str(total), tasks=n, verified_successes=passed,
                               success_rate=str(Decimal(passed)/n), attempts=attempts,
                               cost_per_verified_success_usd=str(total/passed) if passed else None)
-    return dict(manifest_sha256=fingerprint(manifest), synthetic=manifest["synthetic"],
+    return dict(manifest_sha256=manifest_sha256, synthetic=manifest["synthetic"],
                 evidence=[list(e) for e in sorted(evidence)], policies=report,
                 interpretation="Descriptive matched-task evaluation; no causal or commercial savings claim.")

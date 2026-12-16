@@ -1,2 +1,2 @@
 """Token Guard: economic evaluation, not request routing."""
-__version__ = "0.1.0rc1"
+__version__ = "0.1.0rc2"
