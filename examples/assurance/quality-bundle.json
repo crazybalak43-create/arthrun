@@ -1,0 +1,481 @@
+{
+  "manifest": {
+    "schema": 1,
+    "workflow": "w",
+    "dataset_revision": "d",
+    "verifier": "v",
+    "execution_revision": "r",
+    "synthetic": true,
+    "tasks": {
+      "t0-0": "a91afbf547ecf7eec3182518016dfad9b86148aed51c006065bd5c93243f3df0",
+      "t0-1": "a91afbf547ecf7eec3182518016dfad9b86148aed51c006065bd5c93243f3df0",
+      "t1-0": "a4767f0e406faf6285623c57b61de080824e1c0bd6f158cc45d9f781efb0b5c0",
+      "t1-1": "a4767f0e406faf6285623c57b61de080824e1c0bd6f158cc45d9f781efb0b5c0",
+      "t2-0": "8ff4ad1bd5ab19aa5d1c46f0d0f6c80aaa66002e86237e964beae3a0a4955f03",
+      "t2-1": "8ff4ad1bd5ab19aa5d1c46f0d0f6c80aaa66002e86237e964beae3a0a4955f03",
+      "t3-0": "f1fcd35e7e1c2d03130ddab4f43baeefc13d9629da01d89b483f95382189b55d",
+      "t3-1": "f1fcd35e7e1c2d03130ddab4f43baeefc13d9629da01d89b483f95382189b55d"
+    },
+    "policies": {
+      "base": {
+        "revision": "r",
+        "description": "base"
+      },
+      "new": {
+        "revision": "r",
+        "description": "new"
+      }
+    }
+  },
+  "events": [
+    {
+      "event_id": "base-t0-0",
+      "manifest_sha256": "a55dd8d8d04a972cc842d0910df12f787056008af0c737c791c49a913de46e81",
+      "workflow": "w",
+      "policy": "base",
+      "task": "t0-0",
+      "attempt": 0,
+      "model": "m",
+      "usage": {
+        "input_tokens": 149,
+        "output_tokens": 0,
+        "cached_tokens": 0
+      },
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.149",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0",
+        "tools": "0",
+        "infrastructure": "0"
+      },
+      "verification": "passed",
+      "verifier": "v",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "new-t0-0",
+      "manifest_sha256": "a55dd8d8d04a972cc842d0910df12f787056008af0c737c791c49a913de46e81",
+      "workflow": "w",
+      "policy": "new",
+      "task": "t0-0",
+      "attempt": 0,
+      "model": "m",
+      "usage": {
+        "input_tokens": 119,
+        "output_tokens": 0,
+        "cached_tokens": 0
+      },
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.119",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0",
+        "tools": "0",
+        "infrastructure": "0"
+      },
+      "verification": "passed",
+      "verifier": "v",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "base-t0-1",
+      "manifest_sha256": "a55dd8d8d04a972cc842d0910df12f787056008af0c737c791c49a913de46e81",
+      "workflow": "w",
+      "policy": "base",
+      "task": "t0-1",
+      "attempt": 0,
+      "model": "m",
+      "usage": {
+        "input_tokens": 197,
+        "output_tokens": 0,
+        "cached_tokens": 0
+      },
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.197",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0",
+        "tools": "0",
+        "infrastructure": "0"
+      },
+      "verification": "passed",
+      "verifier": "v",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "new-t0-1",
+      "manifest_sha256": "a55dd8d8d04a972cc842d0910df12f787056008af0c737c791c49a913de46e81",
+      "workflow": "w",
+      "policy": "new",
+      "task": "t0-1",
+      "attempt": 0,
+      "model": "m",
+      "usage": {
+        "input_tokens": 167,
+        "output_tokens": 0,
+        "cached_tokens": 0
+      },
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.167",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0",
+        "tools": "0",
+        "infrastructure": "0"
+      },
+      "verification": "passed",
+      "verifier": "v",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "base-t1-0",
+      "manifest_sha256": "a55dd8d8d04a972cc842d0910df12f787056008af0c737c791c49a913de46e81",
+      "workflow": "w",
+      "policy": "base",
+      "task": "t1-0",
+      "attempt": 0,
+      "model": "m",
+      "usage": {
+        "input_tokens": 153,
+        "output_tokens": 0,
+        "cached_tokens": 0
+      },
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.153",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0",
+        "tools": "0",
+        "infrastructure": "0"
+      },
+      "verification": "passed",
+      "verifier": "v",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "new-t1-0",
+      "manifest_sha256": "a55dd8d8d04a972cc842d0910df12f787056008af0c737c791c49a913de46e81",
+      "workflow": "w",
+      "policy": "new",
+      "task": "t1-0",
+      "attempt": 0,
+      "model": "m",
+      "usage": {
+        "input_tokens": 123,
+        "output_tokens": 0,
+        "cached_tokens": 0
+      },
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.123",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0",
+        "tools": "0",
+        "infrastructure": "0"
+      },
+      "verification": "passed",
+      "verifier": "v",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "base-t1-1",
+      "manifest_sha256": "a55dd8d8d04a972cc842d0910df12f787056008af0c737c791c49a913de46e81",
+      "workflow": "w",
+      "policy": "base",
+      "task": "t1-1",
+      "attempt": 0,
+      "model": "m",
+      "usage": {
+        "input_tokens": 105,
+        "output_tokens": 0,
+        "cached_tokens": 0
+      },
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.105",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0",
+        "tools": "0",
+        "infrastructure": "0"
+      },
+      "verification": "passed",
+      "verifier": "v",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "new-t1-1",
+      "manifest_sha256": "a55dd8d8d04a972cc842d0910df12f787056008af0c737c791c49a913de46e81",
+      "workflow": "w",
+      "policy": "new",
+      "task": "t1-1",
+      "attempt": 0,
+      "model": "m",
+      "usage": {
+        "input_tokens": 75,
+        "output_tokens": 0,
+        "cached_tokens": 0
+      },
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.075",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0",
+        "tools": "0",
+        "infrastructure": "0"
+      },
+      "verification": "passed",
+      "verifier": "v",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "base-t2-0",
+      "manifest_sha256": "a55dd8d8d04a972cc842d0910df12f787056008af0c737c791c49a913de46e81",
+      "workflow": "w",
+      "policy": "base",
+      "task": "t2-0",
+      "attempt": 0,
+      "model": "m",
+      "usage": {
+        "input_tokens": 133,
+        "output_tokens": 0,
+        "cached_tokens": 0
+      },
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.133",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0",
+        "tools": "0",
+        "infrastructure": "0"
+      },
+      "verification": "passed",
+      "verifier": "v",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "new-t2-0",
+      "manifest_sha256": "a55dd8d8d04a972cc842d0910df12f787056008af0c737c791c49a913de46e81",
+      "workflow": "w",
+      "policy": "new",
+      "task": "t2-0",
+      "attempt": 0,
+      "model": "m",
+      "usage": {
+        "input_tokens": 103,
+        "output_tokens": 0,
+        "cached_tokens": 0
+      },
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.103",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0",
+        "tools": "0",
+        "infrastructure": "0"
+      },
+      "verification": "passed",
+      "verifier": "v",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "base-t2-1",
+      "manifest_sha256": "a55dd8d8d04a972cc842d0910df12f787056008af0c737c791c49a913de46e81",
+      "workflow": "w",
+      "policy": "base",
+      "task": "t2-1",
+      "attempt": 0,
+      "model": "m",
+      "usage": {
+        "input_tokens": 165,
+        "output_tokens": 0,
+        "cached_tokens": 0
+      },
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.165",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0",
+        "tools": "0",
+        "infrastructure": "0"
+      },
+      "verification": "passed",
+      "verifier": "v",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "new-t2-1",
+      "manifest_sha256": "a55dd8d8d04a972cc842d0910df12f787056008af0c737c791c49a913de46e81",
+      "workflow": "w",
+      "policy": "new",
+      "task": "t2-1",
+      "attempt": 0,
+      "model": "m",
+      "usage": {
+        "input_tokens": 135,
+        "output_tokens": 0,
+        "cached_tokens": 0
+      },
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.135",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0",
+        "tools": "0",
+        "infrastructure": "0"
+      },
+      "verification": "passed",
+      "verifier": "v",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "base-t3-0",
+      "manifest_sha256": "a55dd8d8d04a972cc842d0910df12f787056008af0c737c791c49a913de46e81",
+      "workflow": "w",
+      "policy": "base",
+      "task": "t3-0",
+      "attempt": 0,
+      "model": "m",
+      "usage": {
+        "input_tokens": 162,
+        "output_tokens": 0,
+        "cached_tokens": 0
+      },
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.162",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0",
+        "tools": "0",
+        "infrastructure": "0"
+      },
+      "verification": "passed",
+      "verifier": "v",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "new-t3-0",
+      "manifest_sha256": "a55dd8d8d04a972cc842d0910df12f787056008af0c737c791c49a913de46e81",
+      "workflow": "w",
+      "policy": "new",
+      "task": "t3-0",
+      "attempt": 0,
+      "model": "m",
+      "usage": {
+        "input_tokens": 132,
+        "output_tokens": 0,
+        "cached_tokens": 0
+      },
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.132",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0",
+        "tools": "0",
+        "infrastructure": "0"
+      },
+      "verification": "passed",
+      "verifier": "v",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "base-t3-1",
+      "manifest_sha256": "a55dd8d8d04a972cc842d0910df12f787056008af0c737c791c49a913de46e81",
+      "workflow": "w",
+      "policy": "base",
+      "task": "t3-1",
+      "attempt": 0,
+      "model": "m",
+      "usage": {
+        "input_tokens": 151,
+        "output_tokens": 0,
+        "cached_tokens": 0
+      },
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.151",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0",
+        "tools": "0",
+        "infrastructure": "0"
+      },
+      "verification": "passed",
+      "verifier": "v",
+      "terminal": true,
+      "synthetic": true
+    },
+    {
+      "event_id": "new-t3-1",
+      "manifest_sha256": "a55dd8d8d04a972cc842d0910df12f787056008af0c737c791c49a913de46e81",
+      "workflow": "w",
+      "policy": "new",
+      "task": "t3-1",
+      "attempt": 0,
+      "model": "m",
+      "usage": {
+        "input_tokens": 121,
+        "output_tokens": 0,
+        "cached_tokens": 0
+      },
+      "usage_evidence": "estimate",
+      "cost_evidence": "estimate",
+      "price_revision": null,
+      "provider_cost": "0.121",
+      "overhead": {
+        "verification": "0.005",
+        "human": "0",
+        "tools": "0",
+        "infrastructure": "0"
+      },
+      "verification": "passed",
+      "verifier": "v",
+      "terminal": true,
+      "synthetic": true
+    }
+  ],
+  "prices": []
+}

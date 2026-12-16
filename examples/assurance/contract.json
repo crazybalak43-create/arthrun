@@ -1,0 +1,147 @@
+{
+  "native": {
+    "project_id": "p",
+    "attestation": "caller-reviewed-flat-text-inclusive-provider-cost-complete-inventory",
+    "inventory": [
+      {
+        "attempt": "a0",
+        "provider": "test-provider",
+        "account": "acct",
+        "request": "r0",
+        "model": "test-model",
+        "revision": "v1",
+        "gateway_id": "g0",
+        "observation_id": "l0",
+        "trace_id": "trace0",
+        "gateway_model": "test-model",
+        "langfuse_model": "test-model",
+        "zero_cost_verified": false
+      },
+      {
+        "attempt": "a1",
+        "provider": "test-provider",
+        "account": "acct",
+        "request": "r1",
+        "model": "test-model",
+        "revision": "v1",
+        "gateway_id": "g1",
+        "observation_id": "l1",
+        "trace_id": "trace1",
+        "gateway_model": "test-model",
+        "langfuse_model": "test-model",
+        "zero_cost_verified": false
+      }
+    ],
+    "prices": [
+      {
+        "provider": "test-provider",
+        "model": "test-model",
+        "revision": "v1",
+        "rates": {
+          "input": "1",
+          "output": "2",
+          "read": "0.2",
+          "write": "1"
+        }
+      }
+    ],
+    "usage_keys": {
+      "input": "input",
+      "output": "output",
+      "read": "input_cached_tokens",
+      "write": "cache_creation_input_tokens"
+    }
+  },
+  "trace_estimate_prices": [
+    {
+      "provider": "test-provider",
+      "model": "test-model",
+      "revision": "v1",
+      "rates": {
+        "input": "1",
+        "output": "2",
+        "read": "0.2",
+        "write": "0"
+      }
+    }
+  ],
+  "tariff_bindings": [
+    {
+      "provider": "test-provider",
+      "model": "test-model",
+      "revision": "v1",
+      "tariff": "shared"
+    }
+  ],
+  "tariffs": {
+    "shared": {
+      "reference": "synthetic-rate-contract",
+      "rates": {
+        "input": {
+          "lower": "1",
+          "upper": "1"
+        },
+        "output": {
+          "lower": "2",
+          "upper": "2"
+        },
+        "read": {
+          "lower": "0.2",
+          "upper": "0.2"
+        },
+        "write": {
+          "lower": "1.5",
+          "upper": "2"
+        }
+      }
+    }
+  },
+  "tasks": {
+    "t": {
+      "input_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "label_revision": "labels-v1",
+      "verifier": "verify-v1"
+    }
+  },
+  "baseline": "b",
+  "candidate": "c",
+  "minimum_savings": "0.01",
+  "scope_reference": "synthetic-complete-and-nonoverlapping",
+  "attempt_evidence": [
+    {
+      "id": "a0",
+      "policy": "b",
+      "task": "t",
+      "attempt": 0,
+      "runtime_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "label_revision": "labels-v1",
+      "verifier": "verify-v1",
+      "overhead": {
+        "verification": "0",
+        "human": "0",
+        "tools": "0",
+        "infrastructure": "0"
+      },
+      "terminal": true,
+      "outcome": "passed"
+    },
+    {
+      "id": "a1",
+      "policy": "c",
+      "task": "t",
+      "attempt": 0,
+      "runtime_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "label_revision": "labels-v1",
+      "verifier": "verify-v1",
+      "overhead": {
+        "verification": "0",
+        "human": "0",
+        "tools": "0",
+        "infrastructure": "0"
+      },
+      "terminal": true,
+      "outcome": "passed"
+    }
+  ],
+  "minimum_verified_successes": 1
+}

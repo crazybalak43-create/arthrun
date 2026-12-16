@@ -21,3 +21,12 @@ The preserved research license explicitly does not purport to relicense provider
 The [MIT conditions](https://opensource.org/license/mit) require preservation of the notice/permission text in copies or substantial portions. Those notices are included. No external publishing occurs as a result of this review. Any new imported data or vendored dependency needs a separate material-specific review.
 
 Personal-launch update: Varun Danewa supplied his legal name and India jurisdiction. No company or registered rights are asserted. The root placeholder attribution and source metadata were updated; historical research notices remain verbatim. Existing completed binaries retain their historical notices and will not be relabeled or uploaded as this source-only launch.
+# Selective engineering preview rc2
+
+The optional pricing reproduction script fetches pinned LiteLLM and Langfuse source
+into temporary local storage and verifies Git blob hashes before execution. It
+does not redistribute these competitor source files. Their original copyright
+and licensing remain applicable at their upstream repositories. Revisions,
+component paths, adapters and exclusions are documented in
+`docs/release-notes-v0.1.0rc2.md`. New Arthrun assurance modules and invented
+fixtures retain this repository's MIT notice. Existing notices below remain intact.
