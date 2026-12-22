@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = set('''__init__ budget core demo evaluate langfuse ledger litellm_adapter
 readiness shadow bounded_cost cross_reconcile global_budget langfuse_assurance
 native_bridge native_tariff score_assurance tariff_gate trace_cost_assurance
-correlation attempt_capture cli'''.split())
+correlation attempt_capture pr_summary review_demo cli'''.split())
 
 
 def main():

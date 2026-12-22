@@ -1,24 +1,96 @@
 # Arthrun — AI workflow economics
 
-Arthrun independently verifies, reconciles and evaluates the complete economics of AI workflows, including retries, quality, pricing uncertainty and budget exposure.
+**Should you merge a change that looks 75% cheaper?** In this synthetic pull request,
+both versions pass the same task. The trace and gateway agree on token usage.
+They price the candidate's 80,000 cache-write tokens differently.
 
-This project, historically researched as **Token Guard**, complements LiteLLM's routing, caching, budgets and spend tracking. It records request attempts, validates matched task populations, and compares fully loaded cost per verified successful task. It does not route requests or infer savings from unobserved alternatives.
+| Cost source | Baseline (`b`) | Candidate (`c`) |
+| --- | ---: | ---: |
+| Trace estimate | $0.12 | $0.03 |
+| Gateway estimate | $0.12 | $0.11 |
+| Supplied rate range | $0.12 | $0.15–$0.19 |
 
-**v0.1.0rc2 is an engineering preview.** It includes an invented software demonstration and a separate frozen live research record. The live pilot demonstrates minimization; its implementation-equivalent comparators do not establish TG-specific differentiation.
+**Review decision — hold the cost-saving claim.** The change costs at least
+$0.03 more under the supplied rates. Both logged estimates suggest a saving.
 
-## Install and run
+Arthrun matches gateway attempts to observations and checks cost and quality
+evidence offline. It complements LiteLLM and Langfuse. The 0.1.0rc3 release candidate is an engineering
+preview that leaves routing and deployment decisions to your team.
 
-Python 3.11+. The core has no runtime dependencies. From a clone or extracted source archive:
+## Try the PR review locally
+
+Python 3.11+ and a checkout or the installed distribution are enough.
+No model credentials, telemetry, or remote dispatch. In a POSIX shell, from
+the source root, install the package. Build dependencies may require a package
+index. An offline wheel can also be installed with pip.
 
 ```sh
 python -m venv .venv
-# PowerShell: .\.venv\Scripts\Activate.ps1
-# macOS/Linux: source .venv/bin/activate
+. .venv/bin/activate
 python -m pip install .
-token-guard
 ```
 
-`token-guard` runs offline, without provider credentials. It writes a synthetic report, request ledger JSONL and SQLite database to `demo-output/`. Repeated ingestion is idempotent. Choose another directory with `token-guard --output another-directory`.
+After installation, run this from any directory (no source checkout required):
+
+```sh
+arthrun review-demo --output arthrun-review-demo
+```
+
+The command writes the invented gateway and trace inputs, contract, `result.json`
+and `review.md` to a new directory. The demonstration exits 0 when it reproduces
+its expected cost regression (the economic assessment itself exits 3). It never
+overwrites a previous run or calls a model provider.
+
+For PowerShell, activate with `.\.venv\Scripts\Activate.ps1`. The following
+POSIX example uses a fresh directory for each run. **Exit 3 is expected.**
+The example displays the report even when the economic check fails.
+
+```sh
+out=$(mktemp -d)
+p=examples/assurance
+rc=0
+arthrun assess --gateway "$p/gateway.jsonl" --observations "$p/observations.jsonl" \
+  --contract "$p/contract.json" --summary "$out/review.md" > "$out/result.json" || rc=$?
+cat "$out/review.md"
+printf 'Assessment exit %s • evidence in %s\n' "$rc" "$out"
+```
+
+Read **Cost regression** and the paired savings range of −$0.07 to −$0.03.
+Both versions pass the supplied task. Ordinary input is $0.09 cheaper.
+Cache writes add $0.12–$0.16 at the [contract](examples/assurance/contract.json)
+rate of $1.50–$2 per million. The trace estimates writes at zero and the
+gateway at $1 per million. The two logs represent one cost per attempt.
+The CLI cannot verify which rate was invoiced.
+
+### Bring your own evaluation
+
+Use [the PR guide](docs/pr-review.md) for the GitHub job summary, exit handling,
+data ownership, unsupported billing and repeat runs. The reviewer sees Markdown.
+Automation can continue reading the same JSON on stdout. Use a fresh summary
+file every time. No PR comments, merge settings or workflow triggers are added.
+
+- Use `--contract contract.json` for an existing complete contract.
+- To reuse rates and mappings, replace that argument with
+  `--contract run.json --pricing pricing.json`. Both example files are in
+  [examples/assurance](examples/assurance). Supply fresh evidence for each run.
+- Teams with an existing [sealed attempt journal](docs/durable-capture.md)
+  can use `arthrun capture assess ... --summary NEW_FILE` directly.
+
+## Other offline examples
+
+These commands exercise separate fixtures. Their results do not verify the
+cache-write example above. The demo writes files to `assurance-demo/`.
+
+```sh
+arthrun demo --output assurance-demo
+arthrun quality examples/assurance/quality-bundle.json examples/assurance/quality-sidecar.json
+```
+
+The legacy `token-guard` command runs the demo with output in `demo-output/`.
+The project was previously called Token Guard. Its separate live pilot found
+no incremental expenditure advantage over equivalent conventional minimization.
+
+## Development checks
 
 ```sh
 python -m unittest discover -s tests -v
@@ -38,25 +110,7 @@ retries and unknown costs. See the [worked example and limitations](docs/langfus
 This engineering preview is tested with constructed fixtures, not a genuine
 customer export. It does not certify savings or equal quality.
 
-## Economic assurance in five minutes
-
-Use Arthrun to reconcile finance and observability records, explain retry and
-verification expenditure, detect missing quality evidence, and retain conservative
-budget exposure across process crashes. It complements LiteLLM and Langfuse.
-
-From a source checkout, after the installation above:
-
-```sh
-arthrun demo --output assurance-demo
-arthrun quality examples/assurance/quality-bundle.json examples/assurance/quality-sidecar.json
-arthrun assess --gateway examples/assurance/gateway.jsonl --observations examples/assurance/observations.jsonl --contract examples/assurance/contract.json
-```
-
-The first two commands succeed on invented fixtures. The last intentionally
-returns exit **3**, reporting `conditional_fail`: baseline 0.12 USD versus a
-candidate interval of 0.15–0.19 USD. Its two logged point estimates are estimates,
-not settled charges. Example files ship in the source distribution; the wheel
-contains the library and its self-contained `arthrun demo`.
+## How retries affect cost
 
 One invented equal-quality workflow illustrates why API price alone is incomplete:
 
@@ -180,7 +234,7 @@ Selected public engineering from the cumulative archive is integrated; private h
 
 Maintainer: **Varun Danewa**, India. Arthrun is a personal open-source project;
 **Token Guard** is its historical research codename. No company incorporation or
-registered trademark is claimed. This is a **source-only v0.1.0rc2 prerelease**;
+registered trademark is claimed. This is a **v0.1.0rc3 release candidate**;
 historical wheels are not relabeled or redistributed as new Arthrun binaries.
 The `token_guard` import and `token-guard` CLI remain stable legacy identifiers.
 

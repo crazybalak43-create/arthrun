@@ -1,0 +1,67 @@
+{
+  "trace_estimate_prices": [
+    {
+      "provider": "test-provider",
+      "model": "test-model",
+      "revision": "v1",
+      "rates": {
+        "input": "1",
+        "output": "2",
+        "read": "0.2",
+        "write": "0"
+      }
+    }
+  ],
+  "tariff_bindings": [
+    {
+      "provider": "test-provider",
+      "model": "test-model",
+      "revision": "v1",
+      "tariff": "shared"
+    }
+  ],
+  "tariffs": {
+    "shared": {
+      "reference": "synthetic-rate-contract",
+      "rates": {
+        "input": {
+          "lower": "1",
+          "upper": "1"
+        },
+        "output": {
+          "lower": "2",
+          "upper": "2"
+        },
+        "read": {
+          "lower": "0.2",
+          "upper": "0.2"
+        },
+        "write": {
+          "lower": "1.5",
+          "upper": "2"
+        }
+      }
+    }
+  },
+  "native": {
+    "prices": [
+      {
+        "provider": "test-provider",
+        "model": "test-model",
+        "revision": "v1",
+        "rates": {
+          "input": "1",
+          "output": "2",
+          "read": "0.2",
+          "write": "1"
+        }
+      }
+    ],
+    "usage_keys": {
+      "input": "input",
+      "output": "output",
+      "read": "input_cached_tokens",
+      "write": "cache_creation_input_tokens"
+    }
+  }
+}
