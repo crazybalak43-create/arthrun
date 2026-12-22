@@ -8,7 +8,7 @@ import sqlite3, re, json
 from .core import Invalid, exact, identity, count, canonical, fingerprint
 from .tariff_gate import amount
 from .correlation import STATIC, ATTESTATION, compile_contract
-from .native_tariff import assess
+from .native_tariff import assess, finish_report
 from .native_bridge import decode, load_jsonl, MAX_BYTES, MAX_ROWS
 
 START_PHYSICAL={'attempt','provider','account','model','revision','trace_id'}
@@ -165,11 +165,15 @@ def captured_assessment(gateway, observations, capture, *, expected_seal):
     This experimental API does not dispatch or select a deployment portfolio.
     Retain the seal independently. All physical sends must have been registered.
     """
+    return _captured_report(gateway, observations, capture, expected_seal)[0]
+
+
+def _captured_report(gateway, observations, capture, expected_seal):
     require(isinstance(expected_seal, str) and bool(re.fullmatch('[0-9a-f]{64}', expected_seal)), 'external seal required')
     scope, journal, receipt = capture.snapshot(expected_seal=expected_seal)
     contract, summary = compile_contract(gateway, observations, scope['template'], journal, scope['binding'])
     return assess(gateway, observations, contract) | {'capture_receipt': receipt, 'correlation': summary,
-        'capture_scope': 'caller must register every physical send; identities, timing and storage remain externally trusted'}
+        'capture_scope': 'caller must register every physical send; identities, timing and storage remain externally trusted'}, contract
 
 
 def _read(path):
@@ -187,6 +191,7 @@ def main(argv=None):
         if cmd=='finish':q.add_argument('--attempt',required=True)
         if cmd=='assess':
             for k in ('gateway','observations'):q.add_argument('--'+k,required=True)
+            q.add_argument('--summary', help='Write Markdown to a NEW file alongside JSON stdout')
             q.add_argument('--expected-seal',required=True,help='Seal digest retained independently after capture')
     a=p.parse_args(argv)
     try:
@@ -199,12 +204,18 @@ def main(argv=None):
             elif a.command=='seal':r={'sealed_sha256':j.seal()}
             else:
                 g,gr=load_jsonl(a.gateway);t,tr=load_jsonl(a.observations)
-                r=captured_assessment(g,t,j,expected_seal=a.expected_seal)
+                r,contract=_captured_report(g,t,j,a.expected_seal)
                 r['receipts']={'gateway':gr,'observations':tr}
                 print(json.dumps(r,indent=2))
-                return 0 if r['status']=='conditional_pass' else 2 if r['status']=='reconciliation_blocked' else 3
+                return finish_report(r, contract, a.summary, (a.gateway, a.observations, a.db))
         print(json.dumps(r,indent=2));return 0
-    except CaptureError as err:print(json.dumps({'status':'invalid_evidence','reason':str(err),'decision':None}));return 2
-    except (Invalid,ValueError,TypeError,KeyError,OSError,sqlite3.Error,RecursionError,ArithmeticError):print(json.dumps({'status':'invalid_evidence','decision':None}));return 2
+    except CaptureError as err:
+        r={'status':'invalid_evidence','reason':str(err),'decision':None}
+    except (Invalid,ValueError,TypeError,KeyError,OSError,sqlite3.Error,RecursionError,ArithmeticError):
+        r={'status':'invalid_evidence','decision':None}
+    print(json.dumps(r))
+    if a.command=='assess':
+        return finish_report(r, None, a.summary, (a.gateway, a.observations, a.db))
+    return 2
 
 if __name__=='__main__':raise SystemExit(main())

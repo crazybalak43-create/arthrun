@@ -87,18 +87,78 @@ def assess(gateway, observations, contract):
             'scope':'conditional on independently justified shared tariffs, complete attempt inventory, disjoint fixed overhead and matched supplied verification; no authenticated invoice, dispatch, or realized savings claim'}
 
 
-def main(argv=None):
-    p=argparse.ArgumentParser(description=__doc__)
-    for name in ('gateway','observations','contract'): p.add_argument('--'+name,required=True)
-    args=p.parse_args(argv)
-    try:
-        g,gr=load_jsonl(args.gateway); t,tr=load_jsonl(args.observations)
-        with open(args.contract,'rb') as f: raw=f.read(MAX_BYTES+1)
-        if len(raw)>MAX_BYTES: raise Invalid('contract size limit exceeded')
-        result=assess(g,t,decode(raw)); result['receipts']={'gateway':gr,'observations':tr,'contract':{'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}}
-    except (Invalid,ValueError,TypeError,KeyError,OSError,RecursionError):
-        print(json.dumps({'status':'invalid_evidence','decision':None})); return 2
-    print(json.dumps(result,indent=2))
-    return 0 if result['status']=='conditional_pass' else 2 if result['status'] in ('invalid_evidence','reconciliation_blocked') else 3
+def _read(path):
+    with open(path, 'rb') as f:
+        raw = f.read(MAX_BYTES + 1)
+    if len(raw) > MAX_BYTES:
+        raise Invalid('contract size limit exceeded')
+    return decode(raw), {'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw)}
 
-if __name__=='__main__': raise SystemExit(main())
+
+def _join(run, pricing):
+    """Only reusable pricing and field mappings can come from a separate file."""
+    common = {'trace_estimate_prices', 'tariff_bindings', 'tariffs'}
+    exact(pricing, common | {'native'})
+    exact(pricing['native'], {'prices', 'usage_keys'})
+    exact(run, {'native', 'tasks', 'baseline', 'candidate', 'minimum_savings',
+                'scope_reference', 'attempt_evidence', 'minimum_verified_successes'})
+    exact(run['native'], {'inventory', 'project_id', 'attestation'})
+    return run | pricing | {'native': run['native'] | pricing['native']}
+
+
+def _write_summary(path, result, contract):
+    from .pr_summary import render
+    report = render(result, contract)
+    if len(report.encode('utf-8')) > 8192:
+        raise ValueError('summary too large')
+    with open(path, 'x', encoding='utf-8', newline='\n') as f:
+        f.write(report)
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ('gateway', 'observations', 'contract'):
+        p.add_argument('--' + name, required=True)
+    p.add_argument('--pricing', help='Reviewed reusable prices and mappings. Use only with a run-only contract.')
+    p.add_argument('--summary', help='Write Markdown to a NEW file. JSON stays on stdout.')
+    args = p.parse_args(argv)
+    contract = None
+    try:
+        g, gr = load_jsonl(args.gateway)
+        t, tr = load_jsonl(args.observations)
+        contract, cr = _read(args.contract)
+        receipts = {'gateway': gr, 'observations': tr, 'contract': cr}
+        if args.pricing is not None:
+            pricing, pr = _read(args.pricing)
+            contract = _join(contract, pricing)
+            receipts['pricing'] = pr
+        result = assess(g, t, contract)
+        result['receipts'] = receipts
+        print(json.dumps(result, indent=2))
+    except (Invalid, ValueError, TypeError, KeyError, OSError, RecursionError):
+        result = {'status': 'invalid_evidence', 'decision': None}
+        print(json.dumps(result))
+    return finish_report(result, contract, args.summary,
+                         (args.gateway, args.observations, args.contract, args.pricing))
+
+
+def finish_report(result, contract, summary_path, inputs):
+    import sys
+    from pathlib import Path
+    code = (0 if result['status'] == 'conditional_pass' else
+            2 if result['status'] in ('invalid_evidence', 'reconciliation_blocked') else 3)
+    if summary_path is not None:
+        try:
+            if any(Path(summary_path).resolve() == Path(x).resolve() for x in inputs if x is not None):
+                raise ValueError('input path')
+            _write_summary(summary_path, result, contract)
+        except Exception:
+            # A reporting failure must never turn a failure into a pass.
+            print('Summary unavailable. Use a new writable path and check JSON. '
+                  f'Assessment exit {code}.', file=sys.stderr)
+            return code or 2
+    return code
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

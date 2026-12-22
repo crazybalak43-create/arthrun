@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "arthrun"
-version = "0.1.0rc2"
+version = "0.1.0rc3"
 description = "Quality-controlled economic evaluation of AI workflows"
 authors = [{name = "Varun Danewa"}]
 readme = "README.md"
@@ -25,4 +25,4 @@ arthrun = "token_guard.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-token_guard = ["example.json"]
+token_guard = ["example.json", "review_fixture.json"]

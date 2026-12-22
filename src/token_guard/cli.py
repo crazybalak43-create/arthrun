@@ -8,7 +8,7 @@ COMMANDS = {
     'reconcile': 'native_bridge', 'assess': 'native_tariff',
     'capture': 'attempt_capture', 'quality': 'langfuse_assurance',
     'bounds': 'bounded_cost', 'tariffs': 'tariff_gate',
-    'trace-cost': 'trace_cost_assurance',
+    'trace-cost': 'trace_cost_assurance', 'review-demo': 'review_demo',
 }
 
 
