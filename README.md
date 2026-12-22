@@ -6,6 +6,40 @@ This project, historically researched as **Token Guard**, complements LiteLLM's 
 
 **v0.1.0rc2 is an engineering preview.** It includes an invented software demonstration and a separate frozen live research record. The live pilot demonstrates minimization; its implementation-equivalent comparators do not establish TG-specific differentiation.
 
+## Quickstart: review an AI workflow cost change
+
+Install from a clone or the source archive (Python 3.11+):
+
+```sh
+python -m pip install .
+arthrun quickstart --output arthrun-starter
+```
+
+The command works from any directory after installation, including a wheel
+installation. It writes three **invented** example inputs into a new folder,
+reconciles the two recorded attempts and prints the decision in plain English.
+The example deliberately rejects a cheaper-looking candidate: conditional
+cost is USD 0.15–0.19 versus USD 0.12 baseline. No credentials are needed.
+
+To review your own matched records, copy the folder, replace all three inputs
+using the documented schemas and remove the synthetic marker only after
+replacing the invented evidence:
+
+```sh
+arthrun review --folder my-evidence
+arthrun review --folder my-evidence --json
+```
+
+The folder needs LiteLLM standard-logging JSONL, Langfuse observations_v2 JSONL,
+and a caller-reviewed contract binding every physical attempt to the same
+task and acceptance evidence. See [review workflow](docs/review-workflow.md).
+Existing automatic routing, caching and monitoring stay in place. The review
+returns exit 0 only for a conditional pass, 2 for invalid or unreconciled
+evidence and 3 when the candidate cannot be approved on the supplied evidence.
+This is an offline financial assessment, not an invoice or release
+certification. The synthetic quickstart itself returns 0 when its expected
+rejection was reproduced correctly.
+
 ## Install and run
 
 Python 3.11+. The core has no runtime dependencies. From a clone or extracted source archive:

@@ -87,18 +87,28 @@ def assess(gateway, observations, contract):
             'scope':'conditional on independently justified shared tariffs, complete attempt inventory, disjoint fixed overhead and matched supplied verification; no authenticated invoice, dispatch, or realized savings claim'}
 
 
+def assess_files(gateway, observations, contract):
+    """Use the existing bounded loaders and decision logic for CLI consumers."""
+    try:
+        g,gr=load_jsonl(gateway); t,tr=load_jsonl(observations)
+        with open(contract,'rb') as f: raw=f.read(MAX_BYTES+1)
+        if len(raw)>MAX_BYTES: raise Invalid('contract size limit exceeded')
+        result=assess(g,t,decode(raw)); result['receipts']={'gateway':gr,'observations':tr,'contract':{'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}}
+    except (Invalid,ValueError,TypeError,KeyError,OSError,RecursionError):
+        return {'status':'invalid_evidence','decision':None}
+    return result
+
+
+def exit_status(result):
+    return 0 if result['status']=='conditional_pass' else 2 if result['status'] in ('invalid_evidence','reconciliation_blocked') else 3
+
+
 def main(argv=None):
     p=argparse.ArgumentParser(description=__doc__)
     for name in ('gateway','observations','contract'): p.add_argument('--'+name,required=True)
     args=p.parse_args(argv)
-    try:
-        g,gr=load_jsonl(args.gateway); t,tr=load_jsonl(args.observations)
-        with open(args.contract,'rb') as f: raw=f.read(MAX_BYTES+1)
-        if len(raw)>MAX_BYTES: raise Invalid('contract size limit exceeded')
-        result=assess(g,t,decode(raw)); result['receipts']={'gateway':gr,'observations':tr,'contract':{'sha256':hashlib.sha256(raw).hexdigest(),'bytes':len(raw)}}
-    except (Invalid,ValueError,TypeError,KeyError,OSError,RecursionError):
-        print(json.dumps({'status':'invalid_evidence','decision':None})); return 2
-    print(json.dumps(result,indent=2))
-    return 0 if result['status']=='conditional_pass' else 2 if result['status'] in ('invalid_evidence','reconciliation_blocked') else 3
+    result=assess_files(args.gateway,args.observations,args.contract)
+    print(json.dumps(result,indent=2) if result['status']!='invalid_evidence' else json.dumps(result))
+    return exit_status(result)
 
 if __name__=='__main__': raise SystemExit(main())

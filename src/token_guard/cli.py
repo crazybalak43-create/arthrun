@@ -9,6 +9,7 @@ COMMANDS = {
     'capture': 'attempt_capture', 'quality': 'langfuse_assurance',
     'bounds': 'bounded_cost', 'tariffs': 'tariff_gate',
     'trace-cost': 'trace_cost_assurance',
+    'quickstart': 'quickstart', 'review': 'review',
 }
 
 

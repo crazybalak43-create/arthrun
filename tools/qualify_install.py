@@ -28,6 +28,11 @@ def main():
             return json.loads(proc.stdout) if proc.stdout.strip().startswith('{') else None
         call('token-guard','--output','legacy-demo')
         call('arthrun','demo','--output','unified-demo')
+        call('arthrun','quickstart','--output','starter')
+        sample=call('arthrun','review','--folder','starter','--json',expected=3)
+        assert sample['starter_example'] is True and sample['status']=='conditional_fail'
+        call('arthrun','quickstart','--output','starter',expected=2)
+        call('arthrun','review','--folder','missing',expected=2)
         call('token-guard','--readiness',source/'examples/readiness.json')
         call('arthrun-import-langfuse','--observations',source/'examples/langfuse/observations.jsonl','--scores',source/'examples/langfuse/scores.jsonl',
              '--mapping',source/'examples/langfuse/mapping.json','--out','bundle.json')
